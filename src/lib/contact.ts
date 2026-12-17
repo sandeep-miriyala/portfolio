@@ -16,14 +16,18 @@ export type ContactInput = {
 
 const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}$/;
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, max) : "");
+// Same as clean(), but also drops CR/LF. Used for name/company: they go into the
+// email's replyTo/subject headers, where an embedded newline could otherwise be
+// used to inject extra headers or recipients.
+const cleanLine = (v: unknown, max: number) => clean(v, max).replace(/[\r\n]+/g, " ");
 
 /** Checks a submitted form. Returns the cleaned fields, or a message for each field that needs fixing. */
 export function validate(body: unknown): { ok: true; data: ContactInput } | { ok: false; errors: Record<string, string> } {
   const b = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
   const data: ContactInput = {
-    name: clean(b.name, 100),
+    name: cleanLine(b.name, 100),
     email: clean(b.email, 254).toLowerCase(),
-    company: clean(b.company, 120),
+    company: cleanLine(b.company, 120),
     topic: (TOPICS as readonly string[]).includes(String(b.topic)) ? (b.topic as Topic) : "Something else",
     message: clean(b.message, 4000),
     meetingAt: clean(b.meetingAt, 16),

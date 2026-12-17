@@ -15,7 +15,7 @@ const config = {
   features: {
     accessibility: true, // ♿ button: contrast, text size, dyslexia font, reduced motion…
     ask: true, // "Ask this page" panel, Ctrl + K. Answers come from the page itself.
-    pwa: true, // Install button (always shown until installed), works offline
+    pwa: false, // Install button (always shown until installed), works offline
     backToTop: true, // ↑ Back to top button, bottom right
     splash: false, // loading screen: logo and "Welcome" in 7 languages, once per tab
     preferences: false, // 🌐 button: site language (English + 6 Indian languages) and animations (Device setting / Off / Calm / Lively)
@@ -52,7 +52,7 @@ const config = {
 
   // Contact details shown on the site
   contact: {
-    email: "vanisandeep@gmail.com",
+    email: "sandeepmiriyala03@gmail.com",
     linkedin: "https://www.linkedin.com/in/sandeepmiriyala",
     github: "https://github.com/sandeep-miriyala",
     medium: "https://medium.com/@SMiriyala",

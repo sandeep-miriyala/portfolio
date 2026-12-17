@@ -41,6 +41,7 @@ npm run lint
 | Styles | `src/styles/portfolio.css` (YuktAI tokens in `src/styles/tokens.css`) |
 | Footer, page title, link preview | `src/app/layout.tsx` |
 | Vercel settings and security headers | `next.config.mjs` |
+| SEO: link previews, structured data (schema.org Person), sitemap, robots.txt | `src/app/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts` |
 
 The assistant answers from what's on the page, so the **FAQ section** is where to put anything recruiters often ask.
 
@@ -68,9 +69,9 @@ Protection: a hidden honeypot field for bots, same-site check, size limits, inpu
 | Name | Value |
 |---|---|
 | `MONGODB_URI` | the connection string from step 1 (with your password filled in) |
-| `GMAIL_USER` | `vanisandeep@gmail.com` |
+| `GMAIL_USER` | `sandeepmiriyala03@gmail.com` |
 | `GMAIL_APP_PASSWORD` | the 16 letters from step 2 |
-| `CONTACT_TO` | `vanisandeep@gmail.com` (where messages go) |
+| `CONTACT_TO` | `sandeepmiriyala03@gmail.com` (where messages go) |
 | `RATE_SALT` | any random text |
 
 4. Redeploy. Send yourself a test message from the site.

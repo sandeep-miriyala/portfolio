@@ -14,7 +14,7 @@ test("the home page was built", { skip: !built && "run npm run build first" }, (
 });
 
 test("the page shows the contact email and key sections", { skip: !built && "run npm run build first" }, () => {
-  assert.match(html, /vanisandeep@gmail\.com/);
+  assert.match(html, /sandeepmiriyala03@gmail\.com/);
   for (const id of ["specialisms", "work", "writing", "skills", "faq", "book", "contact"]) assert.match(html, new RegExp(`id="${id}"`), `section #${id}`);
 });
 

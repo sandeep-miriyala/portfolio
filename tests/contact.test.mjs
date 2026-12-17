@@ -37,10 +37,10 @@ test("suggested time is converted from the visitor's time zone", () => {
 });
 
 test("calendar invite: 30 minutes, for my calendar only (no attendees)", () => {
-  const ics = calendarInvite(validate(good).data, "abc123", "vanisandeep@gmail.com");
+  const ics = calendarInvite(validate(good).data, "abc123", "sandeepmiriyala03@gmail.com");
   assert.match(ics, /DTSTART:20261218T100000Z/);
   assert.match(ics, /DTEND:20261218T103000Z/);
-  assert.match(ics, /ORGANIZER:mailto:vanisandeep@gmail\.com/);
+  assert.match(ics, /ORGANIZER:mailto:sandeepmiriyala03@gmail\.com/);
   assert.doesNotMatch(ics, /ATTENDEE/);
   assert.match(ics, /SUMMARY:Call with Asha Rao \(Acme\)/);
   for (const line of ics.split("\r\n")) assert.ok(line.length <= 75, "lines folded");
@@ -51,6 +51,14 @@ test("email escapes HTML from visitors", () => {
   assert.doesNotMatch(m.html, /<img src=x/);
   assert.match(m.html, /&lt;img/);
   assert.match(m.subject, /^Portfolio: A job opportunity from Asha Rao$/);
+});
+
+test("a newline in the name can't inject extra email headers", () => {
+  const r = validate({ ...good, name: "Asha\r\nBcc: evil@example.com", company: "Acme\nX-Injected: 1" });
+  assert.equal(r.ok, true);
+  assert.doesNotMatch(r.data.name, /[\r\n]/);
+  assert.doesNotMatch(r.data.company, /[\r\n]/);
+  assert.equal(r.data.name, "Asha Bcc: evil@example.com");
 });
 
 test("IP addresses are hashed, never stored", () => {

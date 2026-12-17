@@ -12,17 +12,13 @@ import {
   SearchIcon, ShieldCheckIcon, LayoutIcon, StorageIcon, IntegrationIcon, BrainIcon, ApiIcon, PenIcon,
 } from "@yuktishaalaa/yuktai/icons";
 
-const { email, linkedin, github, medium, xerj, booking } = config.contact;
+// GitHub/Medium/LinkedIn/XERJ are in the footer (src/app/layout.tsx), not repeated here.
+const { email, booking } = config.contact;
 
 // Your photo: put a square image at public/photo.jpg (or .webp / .png). Until then the "SM" logo shows.
 const PHOTO = ["photo.webp", "photo.jpg", "photo.png"].find((f) => existsSync(join(process.cwd(), "public", f)));
 
-const PROFILES = [
-  { label: "GitHub", href: github },
-  { label: "Medium", href: medium },
-  { label: "LinkedIn", href: linkedin },
-  { label: "XERJ Corpus Hub", href: xerj },
-];
+// GitHub/Medium/LinkedIn/XERJ links live only in the footer (src/app/layout.tsx) now, not repeated here.
 const fmtDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const GROUP_ICON: Record<string, typeof CodeIcon> = { dotnet: ApiIcon, python: CodeIcon, a11y: AccessibilityIcon, ai: BrainIcon, lead: UsersIcon };
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -138,14 +134,11 @@ export default function Home() {
           .NET Core, Next.js and SQL Server, and add AI with RAG and LangChain where it helps.
         </p>
         <div className="btn-row">
-          <a className="btn primary" href="#book"><CalendarIcon size={18} aria-hidden="true" /><span>Book a 30-minute call</span></a>
+          <a className="btn primary" href={booking || "#book"} {...(booking ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            <CalendarIcon size={18} aria-hidden="true" /><span>Book a 30-minute call</span>
+          </a>
           <a className="btn" href={`mailto:${email}`}><SendIcon size={18} aria-hidden="true" /><span>Email me</span></a>
         </div>
-        <ul className="pf-profiles" aria-label="Find me on">
-          {PROFILES.map((p) => (
-            <li key={p.label}><a href={p.href} target="_blank" rel="noopener noreferrer">{p.label}<ExternalIcon size={14} aria-hidden="true" /></a></li>
-          ))}
-        </ul>
         {config.features.ask && <AskMe />}
         </div>
         <figure className="pf-photo">
@@ -311,13 +304,10 @@ export default function Home() {
             <p className="pf-email"><a href={`mailto:${email}`}>{email}</a></p>
             <div className="btn-row">
               <CopyEmail email={email} />
-              <a className="btn" href="#book"><CalendarIcon size={18} aria-hidden="true" /><span>Book a call</span></a>
+              <a className="btn" href={booking || "#book"} {...(booking ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                <CalendarIcon size={18} aria-hidden="true" /><span>Book a call</span>
+              </a>
             </div>
-            <ul className="pf-profiles">
-              {PROFILES.map((p) => (
-                <li key={p.label}><a href={p.href} target="_blank" rel="noopener noreferrer">{p.label}<ExternalIcon size={14} aria-hidden="true" /></a></li>
-              ))}
-            </ul>
           </aside>
         </div>
       </section>
