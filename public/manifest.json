@@ -13,8 +13,8 @@
     "standalone"
   ],
   "orientation": "any",
-  "background_color": "#F6F8F7",
-  "theme_color": "#0F2B28",
+  "background_color": "#F7F7FB",
+  "theme_color": "#15162B",
   "categories": [
     "business",
     "developer"

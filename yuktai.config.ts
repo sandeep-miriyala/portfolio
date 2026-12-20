@@ -6,8 +6,8 @@ const config = {
   description: "Technical Lead with 13+ years in enterprise .NET. I build fast, accessible apps with .NET Core, Next.js, SQL Server and RAG with LangChain, to WCAG 2.2.",
 
   theme: {
-    accent: "teal", // blue | violet | teal | orange (colours in src/styles/tokens.css)
-    color: "#0F2B28", // browser bar and installed-app colour
+    accent: "violet", // blue | violet | teal | orange (colours in src/styles/tokens.css)
+    color: "#15162B", // browser bar and installed-app colour
     picker: false, // 🎨 lets visitors pick a colour; contrast is kept at 7:1 or more
     localFonts: false, // visitors can use fonts installed on their computer (desktop Chrome and Edge)
   },
@@ -23,6 +23,7 @@ const config = {
     grid: false, // data grid page: 25 lakh sample rows, search, sort
     backend: false, // Python API (FastAPI) in backend/: starts with npm run dev
     icons: false, // icons guide: every YuktAI icon, copy the code
+    githubProjects: true, // "More on GitHub": live repo cards pulled from the public GitHub API, refreshed every 6 hours
   },
 
   // Data grid: the Grid AI Assistant, voice and browser-agent tools
@@ -60,7 +61,7 @@ const config = {
     // Your 30-minute booking page. Best: a Google Calendar appointment schedule (bookings go
     // straight into your Google Calendar and email). Calendly and Cal.com links work too.
     // Leave empty until it's ready: "Book a call" then opens an email instead.
-    booking: "",
+    booking: "https://calendly.com/sandeepmiriyala03/30min",
   },
 };
 

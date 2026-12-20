@@ -90,11 +90,11 @@ export function notificationEmail(d: ContactInput) {
   const subject = `Portfolio: ${d.topic} from ${d.name}`.slice(0, 150);
   const text = [`From: ${d.name} <${d.email}>`, d.company ? `Company: ${d.company}` : null, `Topic: ${d.topic}`, when ? `Suggested call: ${when} (30 min, see the attached invite)` : null, "", d.message]
     .filter((x): x is string => typeof x === "string").join("\n");
-  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#10201E">
-<h2 style="margin:0 0 12px;color:#0F2B28">New message from your portfolio</h2>
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#15162B">
+<h2 style="margin:0 0 12px;color:#15162B">New message from your portfolio</h2>
 <p style="margin:0"><b>${esc(d.name)}</b> &lt;<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>&gt;${d.company ? `<br>${esc(d.company)}` : ""}</p>
 <p style="margin:8px 0"><b>Topic:</b> ${esc(d.topic)}${when ? `<br><b>Suggested call:</b> ${esc(when)}, 30 min. Open the attached invite to add it to Google Calendar.` : ""}</p>
-<blockquote style="margin:12px 0;padding:12px 16px;background:#EDF3F1;border-left:4px solid #07574B;white-space:pre-wrap">${esc(d.message)}</blockquote>
-<p style="color:#3E5450;font-size:13px">Reply to this email to answer ${esc(d.name)} directly.</p></div>`;
+<blockquote style="margin:12px 0;padding:12px 16px;background:#EEF0FA;border-left:4px solid #3730A3;white-space:pre-wrap">${esc(d.message)}</blockquote>
+<p style="color:#4A4D6B;font-size:13px">Reply to this email to answer ${esc(d.name)} directly.</p></div>`;
   return { subject, text, html };
 }

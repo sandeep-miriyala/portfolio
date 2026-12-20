@@ -3,6 +3,7 @@ import AskMe from "@/components/ui/AskMe";
 import CopyEmail from "@/components/ui/CopyEmail";
 import BookCall from "@/components/ui/BookCall";
 import ContactForm from "@/components/ui/ContactForm";
+import GitHubProjects from "@/components/ui/GitHubProjects";
 import Logo from "@/components/yuktai/Logo";
 import { WRITING, MEDIUM_PROFILE, STORY_COUNT } from "@/data/writing";
 import { existsSync } from "node:fs";
@@ -238,6 +239,8 @@ export default function Home() {
             </div>
           </div>
         </article>
+
+        {config.features.githubProjects && <GitHubProjects />}
       </section>
 
       <section className="wrap pf-section" id="writing" aria-labelledby="writing-title">

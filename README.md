@@ -10,8 +10,9 @@ My portfolio: Technical Lead for .NET Core, Next.js, SQL Server, RAG with LangCh
 - **Book a 30-minute call**: your Google Calendar appointment schedule (or Calendly / Cal.com), shown inside the site
 - **Contact form**: messages are saved in **MongoDB Atlas** and emailed only to you, with a Google Calendar invite when the visitor suggests a time
 - **Writing**: 13 Medium stories grouped by topic (`src/data/writing.ts`)
+- **More on GitHub**: live repo cards pulled from the public GitHub API (no token needed), refreshed every 6 hours — new repos and star counts show up on their own
 - Fonts: Bricolage Grotesque and Atkinson Hyperlegible Next (made for low-vision readers), self-hosted
-- Installable (PWA), dark mode, keyboard friendly, WCAG 2.2
+- Installable (PWA), dark mode (🌙 button in the header, system-aware, no flash on load), keyboard friendly, WCAG 2.2
 - Hosted on **Vercel**
 
 ## Run it
@@ -33,6 +34,7 @@ npm run lint
 | Name, description, email, LinkedIn, GitHub, **booking link**, YuktAI features | `yuktai.config.ts` |
 | Booking calendar | `src/components/ui/BookCall.tsx` |
 | Medium stories | `src/data/writing.ts` |
+| "More on GitHub" repo cards (which repos are excluded, how many show) | `src/components/ui/GitHubProjects.tsx` |
 | Your photo | put a square `public/photo.jpg` (or `.webp` / `.png`), at least 600 × 600 px |
 | Contact form (page, server, logic) | `src/components/ui/ContactForm.tsx`, `src/app/api/contact/route.ts`, `src/lib/contact.ts` |
 | Colours and fonts | top of `src/styles/portfolio.css` |
