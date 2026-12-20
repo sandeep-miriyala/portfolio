@@ -66,7 +66,7 @@ const SPECIALISMS = [
   {
     icon: AccessibilityIcon,
     title: "WCAG 2.2 accessibility",
-    text: "Apps that work with keyboards, screen readers, zoom and high contrast, checked with automated audits and Playwright tests. Creator of the YuktAI accessibility toolkit.",
+    text: "Apps that work with keyboards, screen readers, zoom and high contrast, checked with automated audits and Playwright tests.",
   },
   {
     icon: UsersIcon,
@@ -82,13 +82,6 @@ const SKILLS = [
   { icon: BrainIcon, title: "AI", items: ["RAG", "LangChain and LangGraph", "Python and FastAPI", "MCP"] },
   { icon: ShieldCheckIcon, title: "Accessibility", items: ["WCAG 2.2 (AA and AAA)", "ARIA and keyboard access", "Screen-reader testing", "Automated audits"] },
   { icon: IntegrationIcon, title: "Delivery", items: ["Azure DevOps", "GitHub Actions", "Playwright"] },
-];
-
-const PACKAGES = [
-  { name: "@yuktishaalaa/yuktai", cmd: "npm i @yuktishaalaa/yuktai", text: "Core toolkit: WCAG 2.2 tools, 80+ UI components, 163 icons and a Rust/WebAssembly data grid." },
-  { name: "@yuktishaalaa/assistant", cmd: "npm i @yuktishaalaa/assistant", text: "Drop-in accessibility panel and \"Ask this page\" assistant for any website." },
-  { name: "@yuktishaalaa/a11y", cmd: "npm i @yuktishaalaa/a11y", text: "Standalone WCAG 2.2 engine: contrast, dyslexia font, colour-blind filters and an audit." },
-  { name: "create-yuktai", cmd: "npm create yuktai@latest", text: "Creates a new accessible Next.js app in one command. This site started with it." },
 ];
 
 const FAQ = [
@@ -114,7 +107,7 @@ const FAQ = [
   },
   {
     q: "What accessibility work has he done?",
-    a: "He builds apps to WCAG 2.2 and created YuktAI, an open-source accessibility toolkit with a WCAG 2.2 engine, an accessibility panel and an audit. This site uses it.",
+    a: "He builds apps to WCAG 2.2, with an accessibility engine, panel and audit checked by automated tests.",
   },
   {
     q: "How can I book a call or contact Sandeep?",
@@ -191,38 +184,6 @@ export default function Home() {
       <section className="wrap pf-section" id="work" aria-labelledby="work-title">
         <h2 id="work-title">Selected work</h2>
         <p className="pf-intro">Personal open-source projects, built in my own time.</p>
-
-        <article className="pf-feature" aria-labelledby="yk-title">
-          <div className="pf-feature-main">
-            <div className="pf-feature-head">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${base}/icons/yuktai-mark.svg`} alt="" width={52} height={52} />
-              <div>
-                <h3 id="yk-title">YuktAI</h3>
-                <p>An accessibility toolkit for Next.js, React and plain HTML</p>
-              </div>
-            </div>
-            <p>
-              Open-source tools for building web apps everyone can use: a WCAG 2.2 accessibility engine and panel, an
-              &quot;Ask this page&quot; assistant that runs on the visitor&apos;s device, 80+ UI components, 163 icons and
-              a Rust/WebAssembly data grid that sorts 1 million rows in under a second.
-            </p>
-            <p><strong>This site is built with YuktAI.</strong> The accessibility button and the assistant above are YuktAI.</p>
-            <div className="btn-row">
-              <a className="btn primary on-dark" href="https://sandeep-miriyala.github.io/yuktai/" target="_blank" rel="noopener noreferrer"><span>Docs and live demos</span><ExternalIcon size={16} aria-hidden="true" /></a>
-              <a className="btn ghost" href="https://github.com/sandeep-miriyala/yuktai" target="_blank" rel="noopener noreferrer"><CodeIcon size={18} aria-hidden="true" /><span>Source code</span></a>
-            </div>
-          </div>
-          <ul className="pf-pkgs" aria-label="YuktAI packages">
-            {PACKAGES.map((p) => (
-              <li key={p.name}>
-                <a href={`https://www.npmjs.com/package/${p.name}`} target="_blank" rel="noopener noreferrer">{p.name}</a>
-                <span>{p.text}</span>
-                <code>{p.cmd}</code>
-              </li>
-            ))}
-          </ul>
-        </article>
 
         <article className="pf-project" aria-labelledby="jf-title">
           <span className="pf-ico"><SearchIcon size={22} aria-hidden="true" /></span>

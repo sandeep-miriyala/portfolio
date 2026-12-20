@@ -25,20 +25,22 @@ export default function BackToTop() {
 
   if (!show) return null;
   return (
-    <button
-      type="button"
+    <a
+      href="#top"
       className="to-top"
       lang={lang}
       aria-label={t("backToTop")}
       title={t("backToTop")}
-      onClick={() => {
+      onClick={(e) => {
+        // Real href="#top" so the link works even without JS (or if this handler ever throws).
+        // With JS, we take over for a smooth scroll and move focus to the top for keyboard/screen-reader users.
+        e.preventDefault();
         const still = getMotion() === "off"; // the visitor's animation choice
         window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
-        // keyboard and screen-reader users land at the top as well
         document.getElementById("main")?.focus({ preventScroll: true });
       }}
     >
       <ArrowUpIcon size={22} aria-hidden="true" />
-    </button>
+    </a>
   );
 }

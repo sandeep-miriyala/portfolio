@@ -13,8 +13,8 @@ const config = {
   },
 
   features: {
-    accessibility: true, // ♿ button: contrast, text size, dyslexia font, reduced motion…
-    ask: true, // "Ask this page" panel, Ctrl + K. Answers come from the page itself.
+    accessibility: false, // ♿ button: contrast, text size, dyslexia font, reduced motion…
+    ask: false, // "Ask this page" panel, Ctrl + K. Answers come from the page itself.
     pwa: false, // Install button (always shown until installed), works offline
     backToTop: true, // ↑ Back to top button, bottom right
     splash: false, // loading screen: logo and "Welcome" in 7 languages, once per tab
@@ -57,6 +57,7 @@ const config = {
     linkedin: "https://www.linkedin.com/in/sandeepmiriyala",
     github: "https://github.com/sandeep-miriyala",
     medium: "https://medium.com/@SMiriyala",
+    x: "https://x.com/SandeepMiriyala",
     xerj: "https://hub.xerj.org/contributors/sandeepmiriyala03",
     // Your 30-minute booking page. Best: a Google Calendar appointment schedule (bookings go
     // straight into your Google Calendar and email). Calendly and Cal.com links work too.

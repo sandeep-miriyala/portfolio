@@ -7,6 +7,8 @@ import BackToTop from "@/components/yuktai/BackToTop";
 import { INSTALL_SCRIPT, THEME_SCRIPT } from "@/components/yuktai/theme";
 import { LOOK_SCRIPT } from "@/components/yuktai/look";
 import Logo from "@/components/yuktai/Logo";
+import { MailIcon, GitHubIcon, LinkedInIcon, MediumIcon, XIcon } from "@/components/yuktai/BrandIcons";
+import { CalendarIcon } from "@yuktishaalaa/yuktai/icons";
 import { MOTION_SCRIPT, SPLASH_SCRIPT } from "@yuktishaalaa/yuktai/head";
 import { YuktaiSplash } from "@yuktishaalaa/yuktai/experience";
 import { LINKS } from "@/data/site";
@@ -79,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSONLD) }} />
       </head>
       <body>
+        <span id="top" aria-hidden="true" />
         {/* Loading screen: your logo and "Welcome" in 7 languages, once per tab */}
         {config.features.splash && (
           <YuktaiSplash title={config.title} minMs={config.splash.seconds * 1000} tips={config.splash.tips} logo={<span className="splash-brand"><Logo size={88} /><strong>{config.title}</strong></span>} />
@@ -87,26 +90,32 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <Header />
           <main id="main" tabIndex={-1}>{children}</main>
-          <footer className="footer">
+          <footer className="footer footer-fixed">
+            <p className="sr-only">
+              Personal website and personal projects. Built only in my own free time, on my own devices and accounts.
+              Not related to, created for, or endorsed by my employer or its clients.
+            </p>
             <div className="wrap footer-in">
-              <p className="pf-personal">
-                <strong>Personal website and personal projects.</strong> Built only in my own free time, on my own devices and accounts.
-                Not related to, created for, or endorsed by my employer or its clients.
-              </p>
-              <p className="pf-foot-links">
-                <span>© 2026 Sandeep Miriyala</span>
-                <a href={`mailto:${config.contact.email}`}>{config.contact.email}</a>
-                {config.contact.booking ? (
-                  <a href={config.contact.booking} target="_blank" rel="noopener noreferrer">Book a meeting</a>
-                ) : (
-                  <Link href="/#book">Book a meeting</Link>
-                )}
-                <a href={config.contact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href={config.contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href={config.contact.medium} target="_blank" rel="noopener noreferrer">Medium</a>
-                <a href={config.contact.xerj} target="_blank" rel="noopener noreferrer">XERJ Corpus Hub</a>
-                <span>Built with <a href={LINKS.docs}>YuktAI</a></span>
-              </p>
+              <span className="pf-foot-copy">© 2026 Sandeep Miriyala</span>
+              <a href={`mailto:${config.contact.email}`} title={config.contact.email} aria-label={`Email ${config.contact.email}`}><MailIcon size={16} /></a>
+              {config.contact.booking ? (
+                <a href={config.contact.booking} target="_blank" rel="noopener noreferrer" title="Book a meeting" aria-label="Book a meeting"><CalendarIcon size={16} aria-hidden="true" /></a>
+              ) : (
+                <Link href="/#book" title="Book a meeting" aria-label="Book a meeting"><CalendarIcon size={16} aria-hidden="true" /></Link>
+              )}
+              <a href={config.contact.github} target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><GitHubIcon size={16} /></a>
+              <a href={config.contact.linkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><LinkedInIcon size={16} /></a>
+              <a href={config.contact.medium} target="_blank" rel="noopener noreferrer" title="Medium" aria-label="Medium"><MediumIcon size={16} /></a>
+              <a href={config.contact.x} target="_blank" rel="noopener noreferrer" title="X" aria-label="X"><XIcon size={16} /></a>
+              <a href={config.contact.xerj} target="_blank" rel="noopener noreferrer" title="XERJ Corpus Hub contributor" aria-label="XERJ Corpus Hub contributor">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://hub.xerj.org/contributors/sandeepmiriyala03/badge.svg" alt="XERJ Corpus Hub contributor" height={18} />
+              </a>
+              <a className="pf-foot-credit" href={LINKS.yuktai} target="_blank" rel="noopener noreferrer" title="Built with YuktAI">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${base}/icons/yuktai-mark.png`} alt="" width={16} height={16} />
+                <span className="pf-foot-credit-text">Built with YuktAI</span>
+              </a>
             </div>
           </footer>
           {config.features.backToTop && <BackToTop />}

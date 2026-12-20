@@ -1,16 +1,21 @@
 /* Portfolio styles, on top of the YuktAI tokens (tokens.css) and base styles (globals.css). */
 
-/* Fonts (self-hosted, SIL Open Font License):
-   Bricolage Grotesque for headings; Atkinson Hyperlegible Next for text,
-   designed by the Braille Institute so letters stay easy to tell apart for low-vision readers. */
-@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
-@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("/fonts/atkinson.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("/fonts/atkinson-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+/* Fonts (self-hosted, SIL Open Font License, see public/fonts/OFL.txt):
+   Space Grotesk for headings — a geometric, technical display face used widely across modern
+   developer and SaaS products; Inter for body text — the industry-standard UI typeface
+   (GitHub, Figma, Vercel, Linear...), designed and tuned specifically for on-screen legibility. */
+@font-face { font-family: "Space Grotesk"; src: url("/fonts/space-grotesk-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("/fonts/space-grotesk-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("/fonts/space-grotesk-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 /* Palette: deep indigo with a warm amber accent (no green). Checked: text 7:1+ (AAA) in both themes. */
 :root {
-  --font: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --display: "Bricolage Grotesque", "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
   --bg: #F7F7FB; --panel: #FFFFFF; --panel2: #EEF0FA; --chip: #E4E7F7;
   --text: #15162B; --muted: #4A4D6B; --link: #3730A3;
   --accent: #3730A3; --accent-solid: #3730A3;
@@ -47,14 +52,14 @@
 
 html { scroll-padding-top: 84px; }
 body { font-size: 1.0625rem; line-height: 1.6; }
-h2 { font-family: var(--display); font-size: clamp(1.9rem, 3.8vw, 2.7rem); font-weight: 750; letter-spacing: -.01em; line-height: 1.1; margin: 0 0 1.5rem; }
+h2 { font-family: var(--display); font-size: clamp(1.9rem, 3.8vw, 2.7rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.1; margin: 0 0 1.5rem; }
 h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-height: 1.3; margin: 0 0 .35rem; }
 
 /* Hero */
 .pf-hero { padding-top: clamp(48px, 8vw, 96px); padding-bottom: clamp(40px, 6vw, 72px); }
 .pf-status { display: inline-flex; align-items: flex-start; gap: .55rem; margin: 0 0 1.25rem; color: var(--muted); font-weight: 600; }
 .pf-status i { flex: none; width: .6rem; height: .6rem; margin-top: .5em; border-radius: 50%; background: var(--accent-solid); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-solid) 22%, transparent); }
-.pf-name { margin: 0; max-width: 15ch; font-family: var(--display); font-size: clamp(2.8rem, 7.2vw, 5.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--text); text-wrap: balance; }
+.pf-name { margin: 0; max-width: 15ch; font-family: var(--display); font-size: clamp(2.8rem, 7.2vw, 5.6rem); font-weight: 700; letter-spacing: -.03em; line-height: 1; color: var(--text); text-wrap: balance; }
 .pf-role { margin: .9rem 0 0; font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 700; color: var(--accent); line-height: 1.25; }
 .pf-lede { max-width: 54ch; margin: 1.1rem 0 1.5rem; font-size: clamp(1.1rem, 1.8vw, 1.25rem); color: var(--muted); }
 
@@ -107,24 +112,6 @@ h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-heig
 .pf-map-note svg { flex: none; margin-top: 3px; color: var(--marigold); }
 
 /* YuktAI feature: the one dark panel on the page */
-.pf-feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); padding: clamp(1.5rem, 4vw, 2.75rem); border-radius: 24px; background: var(--deep); color: var(--deep-text); }
-.pf-feature > * { min-width: 0; }
-.pf-feature-head { display: flex; align-items: center; gap: 14px; margin-bottom: 1rem; }
-.pf-feature-head img { border-radius: 12px; }
-.pf-feature-head h3 { font-size: 1.7rem; margin: 0; color: #fff; }
-.pf-feature-head p { margin: 0; color: var(--deep-muted); }
-.pf-feature p { color: var(--deep-text); max-width: 58ch; }
-.pf-feature strong { color: #fff; }
-.pf-feature .btn.primary.on-dark { background: var(--marigold); color: var(--deep); }
-.pf-feature .btn.ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .5); }
-.pf-feature .btn.ghost:hover { background: rgba(255, 255, 255, .08); }
-.pf-feature a:focus-visible { outline-color: var(--marigold); }
-.pf-pkgs { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; align-content: start; }
-.pf-pkgs li { display: grid; gap: .25rem; padding: .9rem 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
-.pf-pkgs li:first-child { padding-top: 0; }
-.pf-pkgs a { color: #fff; font: 700 .95rem var(--mono); text-underline-offset: .2em; }
-.pf-pkgs span { color: var(--deep-muted); font-size: .95rem; }
-.pf-pkgs code { justify-self: start; padding: .2rem .5rem; border-radius: 6px; background: rgba(255, 255, 255, .08); color: var(--marigold); font: 500 .85rem var(--mono); }
 
 .pf-project { display: flex; gap: 1rem; align-items: flex-start; margin-top: clamp(2rem, 4vw, 2.75rem); max-width: 760px; }
 .pf-project p { margin: 0 0 .6rem; color: var(--muted); }
@@ -207,11 +194,16 @@ h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-heig
 .pf-email { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700; margin: 0 0 1.25rem !important; }
 .pf-email a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: .2em; word-break: break-all; }
 
-/* Footer */
-.footer-in { flex-direction: column; gap: .5rem; }
-.footer-in p { margin: 0; max-width: 90ch; }
-.pf-personal strong { color: var(--text); }
-.pf-foot-links { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; }
+/* Footer: a single-line fixed bar (icons only, each with a tooltip + aria-label) */
+.footer-in { gap: 1.1rem; }
+.pf-foot-copy { flex: none; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.footer-in a { flex: none; display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); }
+.footer-in a svg { flex: none; }
+.footer-in a:hover { color: var(--accent); }
+.footer-in a img { display: block; flex: none; }
+.pf-foot-credit { font-size: .85rem; }
+.pf-foot-credit-text { white-space: nowrap; }
+@media (max-width: 640px) { .pf-foot-credit-text { display: none; } } /* keep the bar one line on small screens: icon + logo only */
 
 @media (max-width: 900px) {
   .pf-hero-grid { grid-template-columns: minmax(0, 1fr); }
@@ -227,7 +219,6 @@ h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-heig
 }
 @media (max-width: 1000px) {
   .pf-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .pf-feature { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   .pf-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
