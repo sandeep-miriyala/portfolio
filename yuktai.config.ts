@@ -59,7 +59,12 @@ const config = {
     medium: "https://medium.com/@SMiriyala",
     x: "https://x.com/SandeepMiriyala",
     xerj: "https://hub.xerj.org/contributors/sandeepmiriyala03",
-    githubAchievement: "https://github.com/users/sandeep-miriyala/achievements/starstruck",
+    // GitHub profile achievement badges — add more here as you earn them, each shows as its own
+    // footer icon automatically (see src/components/yuktai/BrandIcons.tsx + src/app/layout.tsx).
+    githubAchievements: {
+      pullShark: { title: "Pull Shark", url: "https://github.com/users/sandeep-miriyala/achievements/pull-shark" },
+      starstruck: { title: "Starstruck", url: "https://github.com/users/sandeep-miriyala/achievements/starstruck" },
+    },
     // Your 30-minute booking page. Best: a Google Calendar appointment schedule (bookings go
     // straight into your Google Calendar and email). Calendly and Cal.com links work too.
     // Leave empty until it's ready: "Book a call" then opens an email instead.

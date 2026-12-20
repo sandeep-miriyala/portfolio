@@ -2,7 +2,18 @@ import { fmtDate } from "@/lib/date";
 
 type Post = { title: string; url: string; where: string; date: string; mins: number };
 
-const FEED_URL = "https://medium.com/feed/@SMiriyala";
+// A publication (a "group" on Medium) sometimes doesn't mirror a submitted story back onto the
+// personal profile feed, so the personal feed alone can lag behind what's actually published.
+// Fetching each known publication's own feed too, then filtering to just this author's posts,
+// means a group-published story shows up reliably without waiting on that mirroring.
+const FEEDS = [
+  "https://medium.com/feed/@SMiriyala",
+  "https://medium.com/feed/codetodeploy",
+  "https://medium.com/feed/ai-in-plain-english",
+];
+// Matched loosely (lowercased, whitespace collapsed) against each item's <dc:creator> — Medium's
+// own feed has been seen with irregular spacing in that field ("Sandeep  Miriyala").
+const AUTHOR_NAME = "sandeep miriyala";
 
 // Medium cross-posts to known publications under their own slug, named here for a clean
 // label. Anything else falls back to title-casing the slug, so a new publication still
@@ -38,46 +49,54 @@ function tag(xml: string, name: string): string {
   return m ? m[1] : "";
 }
 
-async function getPosts(): Promise<Post[]> {
+async function fetchFeed(url: string): Promise<string | null> {
   try {
-    const res = await fetch(FEED_URL, {
+    const res = await fetch(url, {
       headers: { Accept: "application/rss+xml, application/xml, text/xml" },
       next: { revalidate: 21600 }, // 6 hours — new stories show up without a redeploy
     });
-    if (!res.ok) return [];
-    const xml = await res.text();
-    const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
-
-    const parsed = items
-      .map((item): Post | null => {
-        const title = decodeEntities(stripHtml(tag(item, "title")));
-        const url = tag(item, "link").trim();
-        const pub = new Date(tag(item, "pubDate"));
-        if (!title || !url || isNaN(pub.getTime())) return null;
-        const date = pub.toISOString().slice(0, 10);
-        const words = stripHtml(tag(item, "content:encoded")).split(/\s+/).filter(Boolean).length;
-        const mins = Math.max(1, Math.round(words / 200));
-        return { title, url, where: publicationName(url), date, mins };
-      })
-      .filter((p): p is Post => p !== null)
-      .sort((a, b) => b.date.localeCompare(a.date));
-
-    // Medium's own feed often lists the same story twice (once from a publication, once
-    // re-shared on the personal profile) — keep only the first (newest-dated) copy of each title.
-    const seen = new Set<string>();
-    return parsed.filter((p) => {
-      const key = p.title.toLowerCase().trim();
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+    return res.ok ? await res.text() : null;
   } catch {
-    return [];
+    return null;
   }
 }
 
+async function getPosts(): Promise<Post[]> {
+  const xmls = await Promise.all(FEEDS.map(fetchFeed));
+  const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+
+  const parsed = xmls
+    .filter((xml): xml is string => xml !== null)
+    .flatMap((xml) => [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]))
+    .map((item): Post | null => {
+      const creator = normalize(stripHtml(tag(item, "dc:creator")));
+      if (!creator.includes(AUTHOR_NAME)) return null; // a publication feed also carries other authors' posts
+      const title = decodeEntities(stripHtml(tag(item, "title")));
+      const url = tag(item, "link").trim();
+      const pub = new Date(tag(item, "pubDate"));
+      if (!title || !url || isNaN(pub.getTime())) return null;
+      const date = pub.toISOString().slice(0, 10);
+      const words = stripHtml(tag(item, "content:encoded")).split(/\s+/).filter(Boolean).length;
+      const mins = Math.max(1, Math.round(words / 200));
+      return { title, url, where: publicationName(url), date, mins };
+    })
+    .filter((p): p is Post => p !== null)
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  // The same story can appear in more than one of these feeds (the personal profile feed and a
+  // publication's own feed, or a story cross-posted to a second profile entry) — keep only the
+  // first (newest-dated) copy of each title.
+  const seen = new Set<string>();
+  return parsed.filter((p) => {
+    const key = p.title.toLowerCase().trim();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export default async function MediumPosts() {
-  const posts = await getPosts();
+  const posts = await getPosts().catch(() => [] as Post[]);
   if (posts.length === 0) return null;
   return (
     <ul className="pf-writing-feed">

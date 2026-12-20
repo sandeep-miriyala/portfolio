@@ -7,7 +7,7 @@ import BackToTop from "@/components/yuktai/BackToTop";
 import { INSTALL_SCRIPT, THEME_SCRIPT } from "@/components/yuktai/theme";
 import { LOOK_SCRIPT } from "@/components/yuktai/look";
 import Logo from "@/components/yuktai/Logo";
-import { MailIcon, GitHubIcon, LinkedInIcon, MediumIcon, XIcon, StarIcon } from "@/components/yuktai/BrandIcons";
+import { MailIcon, GitHubIcon, LinkedInIcon, MediumIcon, XIcon, StarIcon, PullSharkIcon } from "@/components/yuktai/BrandIcons";
 import { CalendarIcon } from "@yuktishaalaa/yuktai/icons";
 import { MOTION_SCRIPT, SPLASH_SCRIPT } from "@yuktishaalaa/yuktai/head";
 import { YuktaiSplash } from "@yuktishaalaa/yuktai/experience";
@@ -93,13 +93,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <footer className="footer">
             <div className="wrap pf-foot-disclaimer-wrap">
               <p className="pf-foot-disclaimer">
-                Personal website and personal projects, built in my own time on my own devices and accounts —
-                not related to, created for, or endorsed by my employer or its clients.
+                A personal site, built in my own time, not linked to my employer or its clients.
               </p>
             </div>
             <div className="footer-fixed">
             <div className="wrap footer-in">
-              <span className="pf-foot-copy">© 2026 Sandeep Miriyala</span>
+              <span className="pf-foot-copy">© {new Date().getFullYear()} Sandeep Miriyala</span>
+              <div className="pf-foot-icons">
               <a href={`mailto:${config.contact.email}`} title={config.contact.email} aria-label={`Email ${config.contact.email}`}><MailIcon size={16} /></a>
               {config.contact.booking ? (
                 <a href={config.contact.booking} target="_blank" rel="noopener noreferrer" title="Book a meeting" aria-label="Book a meeting"><CalendarIcon size={16} aria-hidden="true" /></a>
@@ -107,7 +107,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/#book" title="Book a meeting" aria-label="Book a meeting"><CalendarIcon size={16} aria-hidden="true" /></Link>
               )}
               <a href={config.contact.github} target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><GitHubIcon size={16} /></a>
-              <a href={config.contact.githubAchievement} target="_blank" rel="noopener noreferrer" title="GitHub achievement: Starstruck" aria-label="GitHub achievement: Starstruck"><StarIcon size={16} /></a>
+              <a href={config.contact.githubAchievements.pullShark.url} target="_blank" rel="noopener noreferrer" title={`GitHub achievement: ${config.contact.githubAchievements.pullShark.title}`} aria-label={`GitHub achievement: ${config.contact.githubAchievements.pullShark.title}`}><PullSharkIcon size={16} /></a>
+              <a href={config.contact.githubAchievements.starstruck.url} target="_blank" rel="noopener noreferrer" title={`GitHub achievement: ${config.contact.githubAchievements.starstruck.title}`} aria-label={`GitHub achievement: ${config.contact.githubAchievements.starstruck.title}`}><StarIcon size={16} /></a>
               <a href={config.contact.linkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><LinkedInIcon size={16} /></a>
               <a href={config.contact.medium} target="_blank" rel="noopener noreferrer" title="Medium" aria-label="Medium"><MediumIcon size={16} /></a>
               <a href={config.contact.x} target="_blank" rel="noopener noreferrer" title="X" aria-label="X"><XIcon size={16} /></a>
@@ -120,6 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <img src={`${base}/icons/yuktai-mark.png`} alt="" width={16} height={16} />
                 <span className="pf-foot-credit-text">Built with YuktAI</span>
               </a>
+              </div>
             </div>
             </div>
           </footer>

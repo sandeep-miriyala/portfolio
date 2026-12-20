@@ -109,17 +109,21 @@ pre { padding: 16px 18px; border-radius: 14px; background: var(--code-bg); color
 .footer { color: var(--muted); font-size: .92rem; }
 .footer-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .footer-fixed { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--panel); box-shadow: 0 -8px 24px rgba(0, 0, 0, .08); }
-.footer-fixed .footer-in {
-  flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; align-items: center; height: 56px;
-  /* On a narrow screen the row is wider than the viewport by design (icons stay full-size rather
-     than shrinking unreadably small) — scroll-snap settles a swipe on an icon boundary instead of
-     leaving one half-cut mid-icon, so the "more to see" edge always reads as a deliberate peek. */
+/* Copyright pinned left, every icon grouped as one tight cluster on the right — a plain
+   two-item space-between row, so the gap between the two sides stays sensible at any width
+   instead of (as space-between on every icon individually used to do) stretching between
+   each icon the wider the screen gets. */
+.footer-fixed .footer-in { flex-wrap: nowrap; align-items: center; height: 56px; }
+.pf-foot-icons {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 1.1rem; min-width: 0; overflow-x: auto;
+  /* On a narrow screen this cluster alone (not the copyright) is wider than the viewport by
+     design (icons stay full-size rather than shrinking unreadably small) — scroll-snap settles
+     a swipe on an icon boundary instead of leaving one half-cut mid-icon. */
   scroll-snap-type: x proximity;
   scroll-padding-inline: 20px;
 }
-.footer-fixed .footer-in > * { scroll-snap-align: start; }
-@media (min-width: 1300px) { .footer-fixed .footer-in { justify-content: center; } } /* only center once everything fits with room to spare — no overflow risk */
-@media (max-width: 480px) { .footer-fixed .footer-in { gap: .7rem; } } /* small phones: tighter gaps so more fits before scrolling */
+.pf-foot-icons > * { flex: none; scroll-snap-align: start; }
+@media (max-width: 480px) { .pf-foot-icons { gap: .7rem; } } /* small phones: tighter gaps so more fits before scrolling */
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (forced-colors: active) { .grad { color: CanvasText; background: none; } .hero-ask { border: 2px solid CanvasText; } }

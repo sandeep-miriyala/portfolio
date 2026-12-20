@@ -44,6 +44,15 @@ export function XIcon({ size = 16 }: IconProps) {
   );
 }
 
+export function PullSharkIcon({ size = 16 }: IconProps) {
+  // A simple shark-fin triangle — the recognizable shape for GitHub's "Pull Shark" badge.
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path d="M13 2c.6 6.5 3.3 11.8 8 14-4.2 1.6-8.7 1-12-1.4C7.7 16.6 5.6 19 3 20c1.4-3.4 2.1-7.6 1-12 1.8-2.8 5-5.2 9-6z" />
+    </svg>
+  );
+}
+
 export function StarIcon({ size = 16 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
