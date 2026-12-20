@@ -123,8 +123,62 @@ h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-heig
 .pf-links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
 .pf-links a { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; color: var(--link); }
 
+/* More projects and contributions: a compact list below the two full project write-ups.
+   Named pf-more-projects, not pf-more — .pf-more is already the "All stories on Medium" link style. */
+.pf-more-projects { margin-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line-soft); }
+.pf-more-projects h3 { font-size: 1.05rem; color: var(--muted); font-weight: 600; margin: 1.4rem 0 .3rem; }
+.pf-more-projects ul { list-style: none; margin: 0; padding: 0; }
+.pf-more-projects li {
+  display: grid; grid-template-columns: auto 10rem 1fr auto; gap: 1rem; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line-soft);
+}
+.pf-more-projects li .pf-ico { width: 34px; height: 34px; border-radius: 9px; }
+.pf-more-name { font-weight: 700; }
+.pf-more-what { color: var(--muted); }
+.pf-more-projects li a { display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; color: var(--link); white-space: nowrap; }
+@media (max-width: 760px) {
+  .pf-more-projects li { grid-template-columns: auto 1fr; row-gap: .3rem; }
+  .pf-more-what { grid-column: 2; }
+  .pf-more-projects li a { grid-column: 2; }
+}
+
 /* GitHub projects: live repo cards (GitHubProjects.tsx) */
 .pf-gh { margin-top: clamp(2.5rem, 4.5vw, 3.25rem); }
+
+/* YuktAI packages (YuktaiPackages.tsx) */
+.pf-pkg-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.pf-pkg-filters button {
+  border: 1px solid var(--line-soft); background: var(--panel2); color: var(--text);
+  border-radius: 2rem; padding: .45rem 1rem; font: 600 .92rem inherit; cursor: pointer;
+}
+.pf-pkg-filters button[aria-pressed="true"] { background: var(--accent); color: var(--btn-text); border-color: var(--accent); }
+.pf-pkg-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-soft); }
+.pf-pkg-list li { display: grid; grid-template-columns: 15rem 1fr minmax(16rem, auto); gap: 1.2rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--line-soft); }
+.pf-pkg-name { font-family: var(--mono); font-size: .92rem; font-weight: 700; word-break: break-word; }
+.pf-pkg-reg { display: block; font-family: inherit; font-size: .78rem; color: var(--muted); font-weight: 600; margin-top: .2rem; }
+.pf-pkg-desc { margin: 0; color: var(--muted); }
+.pf-pkg-cmd {
+  display: flex; align-items: center; justify-content: space-between; gap: .7rem; width: 100%;
+  background: var(--panel2); border: 1px solid var(--line-soft); border-radius: .6rem;
+  padding: .55rem .75rem; font: 500 .85rem var(--mono); color: var(--text);
+  cursor: pointer; text-align: left;
+}
+.pf-pkg-cmd:hover { border-color: var(--accent); }
+.pf-pkg-cmd.done svg { color: #1E9E5A; }
+.pf-pkg-cmd code { overflow-x: auto; white-space: nowrap; }
+@media (max-width: 760px) { .pf-pkg-list li { grid-template-columns: 1fr; gap: .5rem; } }
+
+/* GitHub activity (GitHubActivity.tsx) */
+.pf-activity { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.pf-activity-num { font-size: clamp(2.6rem, 6vw, 4rem); font-weight: 800; line-height: 1; margin: 0; font-variant-numeric: tabular-nums; }
+.pf-activity-note { color: var(--muted); margin: .5rem 0 0; }
+.pf-activity-bars { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.pf-activity-bars li { display: grid; grid-template-columns: 3.2rem 1fr 6.5rem; gap: .9rem; align-items: center; }
+.pf-activity-yr { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pf-activity-track { height: .85rem; border-radius: .5rem; background: var(--panel2); overflow: hidden; }
+.pf-activity-fill { display: block; height: 100%; border-radius: .5rem; background: var(--accent); min-width: 3px; }
+.pf-activity-n { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+@media (max-width: 760px) { .pf-activity { grid-template-columns: 1fr; } }
 .pf-gh .pf-head h3 { margin: 0; }
 .pf-gh-grid { margin: 1.25rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
 .pf-gh-grid li { padding: 1rem 1.1rem; border: 1px solid var(--line-soft); border-radius: 12px; }
@@ -195,24 +249,19 @@ h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-heig
 .pf-email { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700; margin: 0 0 1.25rem !important; }
 .pf-email a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: .2em; word-break: break-all; }
 
-/* Footer: a visible disclaimer line in normal page flow (scrolls with the page, so it reads
-   once you reach the bottom), followed by a single-line fixed icon bar (always pinned to the
-   viewport bottom). The disclaimer's own bottom padding clears the fixed bar sitting under it. */
-/* padding-right clears the floating back-to-top circle (fixed at right: 16/24px, ~52px wide),
-   which otherwise sits on top of this text once the page is scrolled to the very bottom */
-.pf-foot-disclaimer-wrap { padding: 14px 84px 14px 0; padding-bottom: calc(14px + 56px); border-top: 1px solid var(--line-soft); }
-.pf-foot-disclaimer { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.5; max-width: 72ch; }
-.footer-in { gap: 1.1rem; }
-.pf-foot-copy { flex: none; color: var(--muted); font-size: .85rem; white-space: nowrap; }
-/* padding + matching negative margin: grows the tap target to ~32x32px (WCAG 2.5.8) around a
-   16px icon without changing its visual size or the row's layout */
-.footer-in a { flex: none; display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); padding: 8px; margin: -8px; border-radius: 8px; }
-.footer-in a svg { flex: none; }
-.footer-in a:hover { color: var(--accent); }
-.footer-in a img { display: block; flex: none; }
-.pf-foot-credit { font-size: .85rem; }
-.pf-foot-credit-text { white-space: nowrap; }
-@media (max-width: 640px) { .pf-foot-credit-text { display: none; } } /* keep the bar one line on small screens: icon + logo only */
+/* "Find me elsewhere" — the links that used to live in a sitewide fixed footer now sit in the
+   page's own Contact section instead, so they scroll with the page like everything else. */
+.pf-connect { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); }
+.pf-connect a { display: inline-flex; align-items: center; color: var(--muted); padding: 8px; margin: -8px; border-radius: 8px; }
+.pf-connect a:hover { color: var(--text); }
+.pf-connect-credit { gap: .4rem; font-size: .9rem; font-weight: 600; }
+.pf-disclaimer { margin: clamp(2.5rem, 5vw, 3.5rem) 0 .35rem; color: var(--muted); font-size: .88rem; line-height: 1.5; max-width: 72ch; }
+.pf-copyright { margin: 0; color: var(--muted); font-size: .85rem; }
+
+/* There's no sitewide footer any more — every link that used to live there is in .pf-connect,
+   inside the Contact section above. Icon/image sizing for that group: */
+.pf-connect a svg, .pf-connect a img { flex: none; display: block; }
+@media (max-width: 640px) { .pf-connect-credit span { display: none; } } /* icon + logo only on small screens */
 
 @media (max-width: 900px) {
   .pf-hero-grid { grid-template-columns: minmax(0, 1fr); }

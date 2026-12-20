@@ -83,6 +83,21 @@ export default function HeroScene() {
     });
     resizeObserver.observe(mount);
 
+    // Subtle mouse parallax: the camera drifts a little toward the pointer, damped (lerp)
+    // rather than snapping, so it reads as a gentle tilt rather than a jarring jump. The canvas
+    // itself is pointer-events: none (it must not block clicks on the hero's real content), so
+    // the listener goes on window and the hero's own bounding box is used to normalize the
+    // pointer position — this still feels responsive while the pointer is anywhere near the hero.
+    let targetX = 0;
+    let targetY = 0;
+    const onPointerMove = (e: PointerEvent) => {
+      if (noMotion) return;
+      const rect = mount.getBoundingClientRect();
+      targetX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+      targetY = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+
     const clock = new THREE.Clock();
     let frameId = 0;
     const animate = () => {
@@ -91,6 +106,10 @@ export default function HeroScene() {
       if (!noMotion && isVisible && document.visibilityState === "visible") {
         points.rotation.y += dt * 0.04;
         points.rotation.x += dt * 0.012;
+        // Damped approach toward the pointer target — 0.03 keeps it slow and calm, not snappy.
+        camera.position.x += (targetX * 1.6 - camera.position.x) * 0.03;
+        camera.position.y += (-targetY * 1.1 - camera.position.y) * 0.03;
+        camera.lookAt(0, 0, 0);
       }
       renderer.render(scene, camera);
     };
@@ -102,6 +121,7 @@ export default function HeroScene() {
       io.disconnect();
       motionQuery.removeEventListener("change", onMotionChange);
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pointermove", onPointerMove);
       geometry.dispose();
       material.dispose();
       renderer.dispose();

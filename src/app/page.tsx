@@ -6,21 +6,25 @@ import ContactForm from "@/components/ui/ContactForm";
 import GitHubProjects from "@/components/ui/GitHubProjects";
 import HeroSceneLoader from "@/components/ui/HeroSceneLoader";
 import MediumPosts from "@/components/ui/MediumPosts";
+import YuktaiPackages from "@/components/ui/YuktaiPackages";
+import GitHubActivity from "@/components/ui/GitHubActivity";
 import Logo from "@/components/yuktai/Logo";
+import { GitHubIcon, LinkedInIcon, MediumIcon, XIcon, StarIcon, PullSharkIcon } from "@/components/yuktai/BrandIcons";
+import { LINKS } from "@/data/site";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
   AccessibilityIcon, CodeIcon, UsersIcon, ExternalIcon, SendIcon, CalendarIcon,
   SearchIcon, ShieldCheckIcon, LayoutIcon, StorageIcon, IntegrationIcon, BrainIcon, ApiIcon,
+  DocumentScannerIcon, MusicIcon, AbcIcon,
 } from "@yuktishaalaa/yuktai/icons";
 
-// GitHub/Medium/LinkedIn/XERJ are in the footer (src/app/layout.tsx), not repeated here.
+// There's no sitewide footer — every link lives in the page itself, in the Contact section below.
 const { email, booking } = config.contact;
 
 // Your photo: put a square image at public/photo.jpg (or .webp / .png). Until then the "SM" logo shows.
 const PHOTO = ["photo.webp", "photo.jpg", "photo.png"].find((f) => existsSync(join(process.cwd(), "public", f)));
 
-// GitHub/Medium/LinkedIn/XERJ links live only in the footer (src/app/layout.tsx) now, not repeated here.
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 // One place for the facts used across the page (and read by the assistant)
@@ -31,6 +35,7 @@ const FACTS = [
   { term: "Leading teams", value: "Technical Lead since 2021" },
   { term: "Domains", value: "Banking, healthcare, telecom, insurance, shipping" },
   { term: "Certified", value: "Generative AI, IIT Patna (2026)" },
+  { term: "Open source", value: "9 YuktAI packages on npm, PyPI and crates.io" },
 ];
 
 // The stack map: how the pieces I specialise in fit together in one system
@@ -81,6 +86,37 @@ const SKILLS = [
   { icon: BrainIcon, title: "AI", items: ["RAG", "LangChain and LangGraph", "Python and FastAPI", "MCP"] },
   { icon: ShieldCheckIcon, title: "Accessibility", items: ["WCAG 2.2 (AA and AAA)", "ARIA and keyboard access", "Screen-reader testing", "Automated audits"] },
   { icon: IntegrationIcon, title: "Delivery", items: ["Azure DevOps", "GitHub Actions", "Playwright"] },
+];
+
+// Real project data, carried over from the earlier static site (sandeep-miriyala.github.io) —
+// not invented here. AI Job Finder stays inline above since it already had the fuller writeup.
+const AKSHARATANTRA = {
+  title: "AksharaTantra",
+  text: "A platform for Indian-language computing: script utilities, spelling and orthography tools, and accessible digital tools that make Indic scripts work properly on the web.",
+  tags: "Indic scripts, orthography and accessibility",
+  href: "https://aksharatantra.miriyala.in/",
+  linkLabel: "Visit AksharaTantra",
+};
+
+const MORE_PROJECTS = [
+  {
+    icon: DocumentScannerIcon,
+    name: "AIHACK",
+    what: "Free in-browser AI tools for Indian languages: OCR, speech and document analysis.",
+    href: "https://github.com/sandeep-miriyala/AIHACK",
+  },
+  {
+    icon: MusicIcon,
+    name: "Padyalavala",
+    what: "Telugu poetry app with Rust-powered search, an AI assistant and audio playback.",
+    href: "https://github.com/sandeep-miriyala/yuktai",
+  },
+  {
+    icon: StorageIcon,
+    name: "XERJ Corpus Hub",
+    what: "Open dataset contributions for Telugu and Indian-language NLP.",
+    href: "https://hub.xerj.org/contributors/sandeepmiriyala03",
+  },
 ];
 
 const FAQ = [
@@ -201,6 +237,32 @@ export default function Home() {
           </div>
         </article>
 
+        <article className="pf-project" aria-labelledby="at-title">
+          <span className="pf-ico"><AbcIcon size={22} aria-hidden="true" /></span>
+          <div>
+            <h3 id="at-title">{AKSHARATANTRA.title}</h3>
+            <p>{AKSHARATANTRA.text}</p>
+            <p className="pf-tags">{AKSHARATANTRA.tags}</p>
+            <div className="pf-links">
+              <a href={AKSHARATANTRA.href} target="_blank" rel="noopener noreferrer">{AKSHARATANTRA.linkLabel} <ExternalIcon size={15} aria-hidden="true" /></a>
+            </div>
+          </div>
+        </article>
+
+        <div className="pf-more-projects">
+          <h3>More projects and contributions</h3>
+          <ul>
+            {MORE_PROJECTS.map((p) => (
+              <li key={p.name}>
+                <span className="pf-ico"><p.icon size={20} aria-hidden="true" /></span>
+                <span className="pf-more-name">{p.name}</span>
+                <span className="pf-more-what">{p.what}</span>
+                <a href={p.href} target="_blank" rel="noopener noreferrer">Source <ExternalIcon size={14} aria-hidden="true" /></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {config.features.githubProjects && <GitHubProjects />}
       </section>
 
@@ -211,6 +273,18 @@ export default function Home() {
         </div>
         <p className="pf-intro">Stories on .NET, Python, accessibility and AI, published on Medium and in CodeToDeploy and AI in Plain English — pulled live from Medium, newest first.</p>
         <MediumPosts />
+      </section>
+
+      <section className="wrap pf-section" id="packages" aria-labelledby="packages-title">
+        <h2 id="packages-title">YuktAI open-source packages</h2>
+        <p className="pf-intro">Nine packages across npm, PyPI and crates.io, published and maintained by me. Select an install command to copy it.</p>
+        <YuktaiPackages />
+      </section>
+
+      <section className="wrap pf-section" id="activity" aria-labelledby="activity-title">
+        <h2 id="activity-title">GitHub activity</h2>
+        <p className="pf-intro">Updated automatically from GitHub, newest first.</p>
+        <GitHubActivity />
       </section>
 
       <section className="wrap pf-section" id="skills" aria-labelledby="skills-title">
@@ -253,8 +327,27 @@ export default function Home() {
                 <CalendarIcon size={18} aria-hidden="true" /><span>Book a call</span>
               </a>
             </div>
+            <div className="pf-connect" aria-label="Find me elsewhere">
+              <a href={config.contact.github} target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><GitHubIcon size={18} /></a>
+              <a href={config.contact.githubAchievements.pullShark.url} target="_blank" rel="noopener noreferrer" title={`GitHub achievement: ${config.contact.githubAchievements.pullShark.title}`} aria-label={`GitHub achievement: ${config.contact.githubAchievements.pullShark.title}`}><PullSharkIcon size={18} /></a>
+              <a href={config.contact.githubAchievements.starstruck.url} target="_blank" rel="noopener noreferrer" title={`GitHub achievement: ${config.contact.githubAchievements.starstruck.title}`} aria-label={`GitHub achievement: ${config.contact.githubAchievements.starstruck.title}`}><StarIcon size={18} /></a>
+              <a href={config.contact.linkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><LinkedInIcon size={18} /></a>
+              <a href={config.contact.medium} target="_blank" rel="noopener noreferrer" title="Medium" aria-label="Medium"><MediumIcon size={18} /></a>
+              <a href={config.contact.x} target="_blank" rel="noopener noreferrer" title="X" aria-label="X"><XIcon size={18} /></a>
+              <a href={config.contact.xerj} target="_blank" rel="noopener noreferrer" title="XERJ Corpus Hub contributor" aria-label="XERJ Corpus Hub contributor">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://hub.xerj.org/contributors/sandeepmiriyala03/badge.svg" alt="XERJ Corpus Hub contributor" height={20} />
+              </a>
+              <a className="pf-connect-credit" href={LINKS.yuktai} target="_blank" rel="noopener noreferrer" title="Built with YuktAI">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${base}/icons/yuktai-mark.png`} alt="" width={18} height={18} />
+                <span>Built with YuktAI</span>
+              </a>
+            </div>
           </aside>
         </div>
+        <p className="pf-disclaimer">A personal site, built in my own time, not linked to my employer or its clients.</p>
+        <p className="pf-copyright">© {new Date().getFullYear()} Sandeep Miriyala</p>
       </section>
     </>
   );
