@@ -4,13 +4,13 @@ import CopyEmail from "@/components/ui/CopyEmail";
 import BookCall from "@/components/ui/BookCall";
 import ContactForm from "@/components/ui/ContactForm";
 import GitHubProjects from "@/components/ui/GitHubProjects";
+import MediumPosts from "@/components/ui/MediumPosts";
 import Logo from "@/components/yuktai/Logo";
-import { WRITING, MEDIUM_PROFILE, STORY_COUNT } from "@/data/writing";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
   AccessibilityIcon, CodeIcon, UsersIcon, ExternalIcon, SendIcon, ChatIcon, CalendarIcon,
-  SearchIcon, ShieldCheckIcon, LayoutIcon, StorageIcon, IntegrationIcon, BrainIcon, ApiIcon, PenIcon,
+  SearchIcon, ShieldCheckIcon, LayoutIcon, StorageIcon, IntegrationIcon, BrainIcon, ApiIcon,
 } from "@yuktishaalaa/yuktai/icons";
 
 // GitHub/Medium/LinkedIn/XERJ are in the footer (src/app/layout.tsx), not repeated here.
@@ -20,8 +20,6 @@ const { email, booking } = config.contact;
 const PHOTO = ["photo.webp", "photo.jpg", "photo.png"].find((f) => existsSync(join(process.cwd(), "public", f)));
 
 // GitHub/Medium/LinkedIn/XERJ links live only in the footer (src/app/layout.tsx) now, not repeated here.
-const fmtDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const GROUP_ICON: Record<string, typeof CodeIcon> = { dotnet: ApiIcon, python: CodeIcon, a11y: AccessibilityIcon, ai: BrainIcon, lead: UsersIcon };
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 // One place for the facts used across the page (and read by the assistant)
@@ -207,28 +205,10 @@ export default function Home() {
       <section className="wrap pf-section" id="writing" aria-labelledby="writing-title">
         <div className="pf-head">
           <h2 id="writing-title">Writing</h2>
-          <a className="pf-more" href={MEDIUM_PROFILE} target="_blank" rel="noopener noreferrer">All stories on Medium<ExternalIcon size={15} aria-hidden="true" /></a>
+          <a className="pf-more" href={config.contact.medium} target="_blank" rel="noopener noreferrer">All stories on Medium<ExternalIcon size={15} aria-hidden="true" /></a>
         </div>
-        <p className="pf-intro">{STORY_COUNT} stories on .NET, Python, accessibility and AI, published on Medium and in CodeToDeploy and AI in Plain English.</p>
-        <div className="pf-writing">
-          {WRITING.map((g) => {
-            const Icon = GROUP_ICON[g.id] || PenIcon;
-            const List = g.series ? "ol" : "ul";
-            return (
-              <section key={g.id} className={`pf-group${g.series ? " pf-series" : ""}`} aria-labelledby={`wg-${g.id}`}>
-                <h3 id={`wg-${g.id}`}><Icon size={20} aria-hidden="true" />{g.title}</h3>
-                <List>
-                  {g.stories.map((st) => (
-                    <li key={st.url}>
-                      <a href={st.url} target="_blank" rel="noopener noreferrer">{st.title}</a>
-                      <span className="pf-meta">{st.where}, <time dateTime={st.date}>{fmtDate(st.date)}</time>, {st.mins} min read</span>
-                    </li>
-                  ))}
-                </List>
-              </section>
-            );
-          })}
-        </div>
+        <p className="pf-intro">Stories on .NET, Python, accessibility and AI, published on Medium and in CodeToDeploy and AI in Plain English — pulled live from Medium, newest first.</p>
+        <MediumPosts />
       </section>
 
       <section className="wrap pf-section" id="skills" aria-labelledby="skills-title">

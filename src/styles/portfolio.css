@@ -134,18 +134,15 @@ h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-heig
 .pf-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; }
 .pf-head h2 { margin-bottom: 1.2rem; }
 .pf-more { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; color: var(--link); }
-.pf-writing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.5rem, 4vw, 3.5rem); }
-.pf-group h3 { display: flex; align-items: center; gap: .55rem; padding-bottom: .6rem; margin-bottom: .2rem; border-bottom: 2px solid var(--text); }
-.pf-group h3 svg { color: var(--accent); flex: none; }
-.pf-group ul, .pf-group ol { margin: 0; padding: 0; list-style: none; }
-.pf-group li { padding: .8rem 0; border-bottom: 1px solid var(--line-soft); }
-.pf-group li a { font-weight: 700; color: var(--text); text-decoration-color: var(--line); text-underline-offset: .2em; line-height: 1.4; }
-.pf-group li a:hover { color: var(--link); text-decoration-color: currentColor; }
+/* Writing: a live, flat list (newest first) pulled from Medium's RSS feed — flows into two
+   balanced columns on wide screens, one column on narrow ones. No fixed-length grouping,
+   since the list is no longer a hand-maintained array. */
+.pf-writing-feed { margin: 0; padding: 0; list-style: none; column-count: 2; column-gap: clamp(1.5rem, 4vw, 3.5rem); }
+.pf-writing-feed li { break-inside: avoid; padding: .8rem 0; border-bottom: 1px solid var(--line-soft); }
+.pf-writing-feed li a { font-weight: 700; color: var(--text); text-decoration-color: var(--line); text-underline-offset: .2em; line-height: 1.4; }
+.pf-writing-feed li a:hover { color: var(--link); text-decoration-color: currentColor; }
 .pf-meta { display: block; margin-top: .2rem; color: var(--muted); font-size: .92rem; }
-.pf-series ol { counter-reset: day; }
-.pf-series li { counter-increment: day; display: grid; grid-template-columns: 3.6rem 1fr; column-gap: .6rem; }
-.pf-series li::before { content: "Day " counter(day); grid-row: span 2; align-self: start; margin-top: .15rem; padding: .1rem .45rem; border-radius: 6px; background: var(--chip); color: var(--text); font-size: .82rem; font-weight: 700; text-align: center; }
-.pf-series li .pf-meta { grid-column: 2; }
+@media (max-width: 720px) { .pf-writing-feed { column-count: 1; } }
 
 /* Skills */
 .pf-skills { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2rem); }
@@ -194,7 +191,13 @@ h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-heig
 .pf-email { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700; margin: 0 0 1.25rem !important; }
 .pf-email a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: .2em; word-break: break-all; }
 
-/* Footer: a single-line fixed bar (icons only, each with a tooltip + aria-label) */
+/* Footer: a visible disclaimer line in normal page flow (scrolls with the page, so it reads
+   once you reach the bottom), followed by a single-line fixed icon bar (always pinned to the
+   viewport bottom). The disclaimer's own bottom padding clears the fixed bar sitting under it. */
+/* padding-right clears the floating back-to-top circle (fixed at right: 16/24px, ~52px wide),
+   which otherwise sits on top of this text once the page is scrolled to the very bottom */
+.pf-foot-disclaimer-wrap { padding: 14px 84px 14px 0; padding-bottom: calc(14px + 56px); border-top: 1px solid var(--line-soft); }
+.pf-foot-disclaimer { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.5; max-width: 72ch; }
 .footer-in { gap: 1.1rem; }
 .pf-foot-copy { flex: none; color: var(--muted); font-size: .85rem; white-space: nowrap; }
 .footer-in a { flex: none; display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); }
@@ -211,7 +214,7 @@ h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-heig
   .pf-photo { position: absolute; top: 0; right: 0; width: 76px; border-radius: 18px; transform: none; outline-width: 3px; }
   .pf-hero .pf-status { padding-right: 92px; min-height: 76px; align-items: center; }
   .pf-hero { padding-top: 24px; }
-  .pf-contact-grid, .pf-writing { grid-template-columns: minmax(0, 1fr); }
+  .pf-contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 1100px) {
   .pf-spec { grid-template-columns: minmax(0, 1fr); }
