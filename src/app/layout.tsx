@@ -17,16 +17,24 @@ import "@/styles/portfolio.css";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-// Falls back to the documented custom domain (see README → "Custom domain") so link
-// previews and JSON-LD still resolve to an absolute URL before NEXT_PUBLIC_SITE_URL
-// is set on Vercel, instead of silently defaulting to http://localhost:3000.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sandeep.miriyala.in";
+// Falls back to the live Vercel URL (no custom domain is configured) so link previews,
+// JSON-LD, the sitemap and robots.txt still resolve to a real absolute URL before
+// NEXT_PUBLIC_SITE_URL is set on Vercel, instead of silently defaulting to localhost.
+// If a custom domain is ever configured later, set NEXT_PUBLIC_SITE_URL and this follows it.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sandeepmiriyala.vercel.app";
 
 const TITLE = `${config.title} – Technical Lead: .NET Core, Next.js, RAG and accessibility`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
+  // Google Search Console → Add property → URL prefix → https://sandeepmiriyala.vercel.app/
+  // → Verify → HTML tag method shows a line like <meta name="google-site-verification"
+  // content="AbC123..." />. Replace just the placeholder string below with that content="..."
+  // value (keep the quotes), redeploy, then click Verify on the Search Console page.
+  // Bing Webmaster Tools' "Import from Google Search Console" option reuses this same
+  // verification once Google's succeeds, so one token covers both — no separate Bing tag needed.
+  verification: { google: "REPLACE_WITH_YOUR_GOOGLE_SITE_VERIFICATION_TOKEN" },
   title: { default: TITLE, template: `%s · ${config.title}` },
   description: config.description,
   authors: [{ name: "Sandeep Miriyala", url: config.contact.linkedin }],

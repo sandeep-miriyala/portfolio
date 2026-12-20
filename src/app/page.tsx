@@ -4,12 +4,13 @@ import CopyEmail from "@/components/ui/CopyEmail";
 import BookCall from "@/components/ui/BookCall";
 import ContactForm from "@/components/ui/ContactForm";
 import GitHubProjects from "@/components/ui/GitHubProjects";
+import HeroSceneLoader from "@/components/ui/HeroSceneLoader";
 import MediumPosts from "@/components/ui/MediumPosts";
 import Logo from "@/components/yuktai/Logo";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
-  AccessibilityIcon, CodeIcon, UsersIcon, ExternalIcon, SendIcon, ChatIcon, CalendarIcon,
+  AccessibilityIcon, CodeIcon, UsersIcon, ExternalIcon, SendIcon, CalendarIcon,
   SearchIcon, ShieldCheckIcon, LayoutIcon, StorageIcon, IntegrationIcon, BrainIcon, ApiIcon,
 } from "@yuktishaalaa/yuktai/icons";
 
@@ -117,6 +118,7 @@ export default function Home() {
   return (
     <>
       <section className="wrap hero pf-hero" aria-labelledby="pf-title">
+        <HeroSceneLoader />
         <div className="pf-hero-grid">
         <div>
         <p className="pf-status"><i aria-hidden="true" />Sandeep Miriyala, Technical Lead. Open to new roles.</p>
@@ -225,7 +227,6 @@ export default function Home() {
 
       <section className="wrap pf-section" id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions recruiters ask</h2>
-        <p className="pf-intro">The assistant uses these answers too. Ask it anything with the <ChatIcon size={16} aria-hidden="true" /> button.</p>
         <dl className="pf-faq">
           {FAQ.map((f) => (
             <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>
