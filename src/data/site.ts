@@ -10,9 +10,9 @@ export const isGroup = (n: NavItem): n is NavGroup => "children" in n;
 
 // Sections of the one-page portfolio. `key` is the word in src/data/uiText.ts.
 const ALL: NavItem[] = [
-  { href: "/#specialisms", label: "Specialisms", key: "specialisms" },
-  { href: "/#work", label: "Work", key: "work" },
-  { href: "/#writing", label: "Writing", key: "writing" },
+  { href: "/#specialisms", label: "Expertise", key: "specialisms" },
+  { href: "/#work", label: "Projects", key: "work" },
+  { href: "/#writing", label: "Blog", key: "writing" },
   { href: "/#book", label: "Book a call", key: "book" },
   { href: "/#contact", label: "Contact", key: "contact" },
 ];

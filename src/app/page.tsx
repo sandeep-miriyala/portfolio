@@ -4,7 +4,6 @@ import CopyEmail from "@/components/ui/CopyEmail";
 import BookCall from "@/components/ui/BookCall";
 import ContactForm from "@/components/ui/ContactForm";
 import GitHubProjects from "@/components/ui/GitHubProjects";
-import HeroSceneLoader from "@/components/ui/HeroSceneLoader";
 import MediumPosts from "@/components/ui/MediumPosts";
 import YuktaiPackages from "@/components/ui/YuktaiPackages";
 import GitHubActivity from "@/components/ui/GitHubActivity";
@@ -154,7 +153,6 @@ export default function Home() {
   return (
     <>
       <section className="wrap hero pf-hero" aria-labelledby="pf-title">
-        <HeroSceneLoader />
         <div className="pf-hero-grid">
         <div>
         <p className="pf-status"><i aria-hidden="true" />Sandeep Miriyala, Technical Lead. Open to new roles.</p>
@@ -265,7 +263,7 @@ export default function Home() {
 
       <section className="wrap pf-section" id="writing" aria-labelledby="writing-title">
         <div className="pf-head">
-          <h2 id="writing-title">Writing</h2>
+          <h2 id="writing-title">Blog</h2>
           <a className="pf-more" href={config.contact.medium} target="_blank" rel="noopener noreferrer">All stories on Medium<ExternalIcon size={15} aria-hidden="true" /></a>
         </div>
         <p className="pf-intro">Stories on .NET, Python, accessibility and AI, published on Medium and in CodeToDeploy and AI in Plain English — pulled live from Medium, newest first.</p>

@@ -57,10 +57,6 @@ h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-heig
 
 /* Hero */
 .pf-hero { position: relative; isolation: isolate; padding-top: clamp(48px, 8vw, 96px); padding-bottom: clamp(40px, 6vw, 72px); }
-/* isolation:isolate makes .pf-hero its own stacking context, so z-index:-1 here reliably sits
-   behind the hero's own text/photo without ever slipping behind page content further up the DOM */
-.pf-hero-canvas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.pf-hero-canvas canvas { display: block; width: 100%; height: 100%; }
 .pf-status { display: inline-flex; align-items: flex-start; gap: .55rem; margin: 0 0 1.25rem; color: var(--muted); font-weight: 600; }
 .pf-status i { flex: none; width: .6rem; height: .6rem; margin-top: .5em; border-radius: 50%; background: var(--accent-solid); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-solid) 22%, transparent); }
 .pf-name { margin: 0; max-width: 15ch; font-family: var(--display); font-size: clamp(2.8rem, 7.2vw, 5.6rem); font-weight: 700; letter-spacing: -.03em; line-height: 1; color: var(--text); text-wrap: balance; }

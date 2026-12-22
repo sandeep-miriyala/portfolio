@@ -11,6 +11,15 @@ code, kbd, pre { font-family: var(--mono); }
 h1, h2, h3 { text-wrap: balance; letter-spacing: -.03em; }
 h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.12; margin: 0 0 12px; }
 main { outline: none; } /* no fixed footer any more, so no bottom padding needed to clear one */
+/* The three.js ambient background (SiteScene): fixed to the viewport so it stays put behind the
+   whole site as you scroll, instead of scrolling away with one section. It's mounted as the
+   first child of <body> with no z-index set, so normal stacking order alone keeps it behind
+   the header, every card/panel, and the rest of the page — no negative z-index needed, and
+   nothing here can end up on top of real content. Empty (no canvas appended) until three.js
+   mounts, and removed entirely for prefers-reduced-motion, so there's no layout or visual
+   change if it never loads. */
+.pf-site-canvas { position: fixed; inset: 0; pointer-events: none; }
+.pf-site-canvas canvas { display: block; width: 100%; height: 100%; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: absolute; left: 1rem; top: -100px; z-index: 100; padding: .7rem 1rem; border-radius: 10px; background: var(--text); color: var(--bg); font-weight: 800; }
 .skip:focus { top: 1rem; }
