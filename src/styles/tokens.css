@@ -10,7 +10,11 @@
   --glow: rgba(80, 60, 160, .14);
   --shadow: 0 24px 60px rgba(40, 20, 90, .12);
   --radius: 18px; --max: 1200px;
-  --font: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  /* "Inter Variable" is self-hosted via @fontsource-variable/inter (imported in layout.tsx) — the
+     actual family it ships under, not plain "Inter". Before this fix nothing loaded any Inter font
+     file at all, so every visitor fell back straight to their OS default (Segoe UI / San Francisco
+     / Roboto depending on device) — inconsistent, and not what the design was meant to look like. */
+  --font: "Inter Variable", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
   --mono: ui-monospace, "Cascadia Code", SFMono-Regular, Consolas, "Liberation Mono", monospace;
   color-scheme: light;
 }

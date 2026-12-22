@@ -97,7 +97,11 @@ async function getPosts(): Promise<Post[]> {
 
 export default async function MediumPosts() {
   const posts = await getPosts().catch(() => [] as Post[]);
-  if (posts.length === 0) return null;
+  // If every feed failed (an outage, a slow regeneration) or genuinely returned nothing, say so
+  // with a link rather than leaving a silent, unexplained blank gap under the section heading.
+  if (posts.length === 0) {
+    return <p className="pf-writing-empty">Stories couldn&apos;t be loaded just now — see them directly on Medium above.</p>;
+  }
   return (
     <ul className="pf-writing-feed">
       {posts.map((p) => (

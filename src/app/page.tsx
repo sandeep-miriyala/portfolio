@@ -319,13 +319,10 @@ export default function Home() {
         <div className="pf-contact-grid">
           <ContactForm email={email} />
           <aside className="pf-direct" aria-label="Other ways to reach me">
-            <p>I&apos;m looking for .NET architecture and Technical Lead roles. You can also email me directly.</p>
+            <p>I&apos;m looking for .NET architecture and Technical Lead roles. Prefer to book time instead? <a href="#book">Jump to booking</a>.</p>
             <p className="pf-email"><a href={`mailto:${email}`}>{email}</a></p>
             <div className="btn-row">
               <CopyEmail email={email} />
-              <a className="btn" href={booking || "#book"} {...(booking ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                <CalendarIcon size={18} aria-hidden="true" /><span>Book a call</span>
-              </a>
             </div>
             <div className="pf-connect" aria-label="Find me elsewhere">
               <a href={config.contact.github} target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><GitHubIcon size={18} /></a>

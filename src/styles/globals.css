@@ -36,7 +36,38 @@ section.wrap { padding-block: 56px; }
 .kbd { padding: 1px 7px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--panel2); color: var(--muted); font: 700 .74rem var(--mono); }
 .icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); cursor: pointer; }
 .install-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--grad); color: var(--btn-text); font: 700 .95rem var(--font); cursor: pointer; }
-@media (max-width: 960px) { .topnav { order: 3; width: 100%; overflow-x: auto; } .ask-btn { min-width: 0; } .ask-btn .kbd { display: none; } }
+/* Hamburger toggle for the main menu: invisible on wide screens, where .topnav shows inline. */
+.nav-toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); cursor: pointer; }
+@media (max-width: 960px) {
+  /* Below this width the nav no longer fits on one line. Rather than cramming it into a
+     horizontally-scrolling row (previous behaviour: items ran off the right edge with nothing
+     to show a visitor there was more to scroll to — "Contact" was invisible unless you knew to
+     scroll), it becomes a proper dropdown panel opened by a hamburger button. */
+  .nav-toggle { display: inline-flex; }
+  .topbar-in { position: relative; }
+  .topnav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 16px;
+    right: 16px;
+    z-index: 40;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 8px;
+    padding: 8px;
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+  .topnav[data-open] { display: flex; }
+  .topnav a { padding: 14px 14px; font-size: 1.05rem; white-space: normal; }
+  .ask-btn { min-width: 0; }
+  .ask-btn .kbd { display: none; }
+}
 @media (max-width: 480px) { .ask-btn .ask-text, .install-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 
 /* buttons, cards */

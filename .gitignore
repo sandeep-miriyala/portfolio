@@ -17,3 +17,6 @@ next-env.d.ts
 npm-debug.log*
 .vercel
 .netlify
+
+# Local Claude Code tooling (skills, etc.) — not part of the deployed site
+.claude/

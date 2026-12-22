@@ -8,6 +8,11 @@ import { LOOK_SCRIPT } from "@/components/yuktai/look";
 import Logo from "@/components/yuktai/Logo";
 import { MOTION_SCRIPT, SPLASH_SCRIPT } from "@yuktishaalaa/yuktai/head";
 import { YuktaiSplash } from "@yuktishaalaa/yuktai/experience";
+// Self-hosted variable Inter (normal weights 100-900, no italic — this site never sets italic body
+// text). Ships the font files with the app instead of fetching from Google Fonts at request time:
+// works offline/behind a firewall, no third-party request, and the family name below
+// ("Inter Variable") is what tokens.css's --font stack actually points at.
+import "@fontsource-variable/inter";
 import "@/styles/globals.css";
 import "@/styles/portfolio.css";
 

@@ -200,6 +200,7 @@ h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-heig
 .pf-writing-feed li a { font-weight: 700; color: var(--text); text-decoration-color: var(--line); text-underline-offset: .2em; line-height: 1.4; }
 .pf-writing-feed li a:hover { color: var(--link); text-decoration-color: currentColor; }
 .pf-meta { display: block; margin-top: .2rem; color: var(--muted); font-size: .92rem; }
+.pf-writing-empty { padding: .8rem 0; border-bottom: 1px solid var(--line-soft); color: var(--muted); }
 @media (max-width: 720px) { .pf-writing-feed { column-count: 1; } }
 
 /* Skills */
@@ -289,7 +290,5 @@ h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-heig
   .pf-facts, .pf-skills { grid-template-columns: minmax(0, 1fr); }
   .askme .hero-ask .btn span { display: none; }
 }
-@media (max-width: 480px) {
-  .topnav { gap: 0; }
-  .topnav a { padding-inline: 9px; font-size: .95rem; }
-}
+/* The old horizontal-scroll mobile nav needed cramped padding to fit more links in one row;
+   now that narrow widths use a vertical dropdown panel (see globals.css), that's unneeded. */
