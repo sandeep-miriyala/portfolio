@@ -14,7 +14,7 @@ import { LINKS } from "@/data/site";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
-  AccessibilityIcon, CodeIcon, UsersIcon, ExternalIcon, SendIcon, CalendarIcon,
+  AccessibilityIcon, CodeIcon, UsersIcon, ExternalIcon,
   SearchIcon, ShieldCheckIcon, LayoutIcon, StorageIcon, IntegrationIcon, BrainIcon, ApiIcon,
   DocumentScannerIcon, MusicIcon, AbcIcon,
 } from "@yuktishaalaa/yuktai/icons";
@@ -163,12 +163,9 @@ export default function Home() {
           I&apos;ve spent {YEARS} years building business software. I lead teams that ship fast, accessible apps with
           .NET Core, Next.js and SQL Server, and add AI with RAG and LangChain where it helps.
         </p>
-        <div className="btn-row">
-          <a className="btn primary" href={booking || "#book"} {...(booking ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-            <CalendarIcon size={18} aria-hidden="true" /><span>Book a 30-minute call</span>
-          </a>
-          <a className="btn" href={`mailto:${email}`}><SendIcon size={18} aria-hidden="true" /><span>Email me</span></a>
-        </div>
+        <p className="pf-hero-cta">
+          <a href="#book">Book a 30-minute call</a> or <a href={`mailto:${email}`}>email me</a> directly.
+        </p>
         {config.features.ask && <AskMe />}
         </div>
         <figure className="pf-photo">

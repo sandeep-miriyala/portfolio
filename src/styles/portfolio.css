@@ -66,6 +66,10 @@ h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; line-heig
 .pf-name { margin: 0; max-width: 15ch; font-family: var(--display); font-size: clamp(2.8rem, 7.2vw, 5.6rem); font-weight: 700; letter-spacing: -.03em; line-height: 1; color: var(--text); text-wrap: balance; }
 .pf-role { margin: .9rem 0 0; font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 700; color: var(--accent); line-height: 1.25; }
 .pf-lede { max-width: 54ch; margin: 1.1rem 0 1.5rem; font-size: clamp(1.1rem, 1.8vw, 1.25rem); color: var(--muted); }
+/* A plain text line in place of the two big hero buttons that used to duplicate the dedicated
+   Book-a-call section just below — same actions, without repeating the heavy button treatment. */
+.pf-hero-cta { max-width: 54ch; margin: 0 0 1.5rem; font-size: 1.05rem; color: var(--muted); }
+.pf-hero-cta a { font-weight: 700; }
 
 .pf-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .pf-photo { margin: 0; width: clamp(220px, 26vw, 340px); aspect-ratio: 1; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); transform: rotate(2deg); outline: 6px solid var(--panel); }
