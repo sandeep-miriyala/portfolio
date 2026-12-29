@@ -6,14 +6,8 @@ import BackToTop from "@/components/yuktai/BackToTop";
 import { INSTALL_SCRIPT, THEME_SCRIPT } from "@/components/yuktai/theme";
 import { LOOK_SCRIPT } from "@/components/yuktai/look";
 import Logo from "@/components/yuktai/Logo";
-import SiteSceneLoader from "@/components/ui/SiteSceneLoader";
 import { MOTION_SCRIPT, SPLASH_SCRIPT } from "@yuktishaalaa/yuktai/head";
 import { YuktaiSplash } from "@yuktishaalaa/yuktai/experience";
-// Self-hosted variable Inter (normal weights 100-900, no italic — this site never sets italic body
-// text). Ships the font files with the app instead of fetching from Google Fonts at request time:
-// works offline/behind a firewall, no third-party request, and the family name below
-// ("Inter Variable") is what tokens.css's --font stack actually points at.
-import "@fontsource-variable/inter";
 import "@/styles/globals.css";
 import "@/styles/portfolio.css";
 
@@ -91,9 +85,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSONLD) }} />
       </head>
       <body>
-        {/* First child, plain (static) stacking order — sits behind the splash screen, header
-            and every section's own opaque panels without needing a negative z-index. */}
-        <SiteSceneLoader />
         <span id="top" aria-hidden="true" />
         {/* Loading screen: your logo and "Welcome" in 7 languages, once per tab */}
         {config.features.splash && (

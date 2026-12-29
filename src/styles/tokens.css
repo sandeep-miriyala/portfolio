@@ -10,11 +10,12 @@
   --glow: rgba(80, 60, 160, .14);
   --shadow: 0 24px 60px rgba(40, 20, 90, .12);
   --radius: 18px; --max: 1200px;
-  /* "Inter Variable" is self-hosted via @fontsource-variable/inter (imported in layout.tsx) — the
-     actual family it ships under, not plain "Inter". Before this fix nothing loaded any Inter font
-     file at all, so every visitor fell back straight to their OS default (Segoe UI / San Francisco
-     / Roboto depending on device) — inconsistent, and not what the design was meant to look like. */
-  --font: "Inter Variable", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  /* This is the YuktAI design system's own fallback stack, for any consumer that doesn't ship
+     its own fonts. This site overrides --font in portfolio.css (which loads after this file) to
+     point at its self-hosted static Inter (@font-face rules there, served from /fonts/*.woff2) —
+     keep that override in sync with any font change here, or this fallback is what actually
+     renders if portfolio.css ever fails to load. */
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
   --mono: ui-monospace, "Cascadia Code", SFMono-Regular, Consolas, "Liberation Mono", monospace;
   color-scheme: light;
 }

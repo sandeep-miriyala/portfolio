@@ -1,3 +1,4 @@
+import Link from "next/link";
 import config from "@config";
 import AskMe from "@/components/ui/AskMe";
 import CopyEmail from "@/components/ui/CopyEmail";
@@ -7,9 +8,10 @@ import GitHubProjects from "@/components/ui/GitHubProjects";
 import MediumPosts from "@/components/ui/MediumPosts";
 import YuktaiPackages from "@/components/ui/YuktaiPackages";
 import GitHubActivity from "@/components/ui/GitHubActivity";
-import Logo from "@/components/yuktai/Logo";
+import Logo, { SM_PATH } from "@/components/yuktai/Logo";
 import { GitHubIcon, LinkedInIcon, MediumIcon, XIcon, StarIcon, PullSharkIcon } from "@/components/yuktai/BrandIcons";
 import { LINKS } from "@/data/site";
+import { EXPERIENCE, EARLIER_YEARS_NOTE } from "@/data/experience";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -103,18 +105,21 @@ const MORE_PROJECTS = [
     name: "AIHACK",
     what: "Free in-browser AI tools for Indian languages: OCR, speech and document analysis.",
     href: "https://github.com/sandeep-miriyala/AIHACK",
+    slug: "aihack",
   },
   {
     icon: MusicIcon,
     name: "Padyalavala",
     what: "Telugu poetry app with Rust-powered search, an AI assistant and audio playback.",
     href: "https://github.com/sandeep-miriyala/yuktai",
+    slug: "padyalavala",
   },
   {
     icon: StorageIcon,
     name: "XERJ Corpus Hub",
     what: "Open dataset contributions for Telugu and Indian-language NLP.",
     href: "https://hub.xerj.org/contributors/sandeepmiriyala03",
+    slug: "xerj-corpus-hub",
   },
 ];
 
@@ -153,6 +158,9 @@ export default function Home() {
   return (
     <>
       <section className="wrap hero pf-hero" aria-labelledby="pf-title">
+        <svg className="pf-hero-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d={SM_PATH} fill="currentColor" />
+        </svg>
         <div className="pf-hero-grid">
         <div>
         <p className="pf-status"><i aria-hidden="true" />Sandeep Miriyala, Technical Lead. Open to new roles.</p>
@@ -180,6 +188,19 @@ export default function Home() {
             <div key={f.term}><dt>{f.term}</dt><dd>{f.value}</dd></div>
           ))}
         </dl>
+      </section>
+
+      <section className="wrap pf-section" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p className="pf-intro pf-about-text">
+          I&apos;m a Technical Lead with {YEARS} years in enterprise software, mostly in .NET, across banking,
+          healthcare, telecom, insurance and shipping. I&apos;ve led engineering teams since 2021, and I add AI — RAG
+          and LangChain, served from Python FastAPI and connected to .NET apps — where it genuinely helps rather
+          than as a checkbox. Accessibility isn&apos;t a separate pass: I build to WCAG 2.2 from the first screen,
+          checked with automated audits and Playwright tests. Outside client work I maintain YuktAI, a set of
+          open-source packages (9, across npm, PyPI and crates.io) that carry the same accessibility and
+          Indian-language tooling into my own projects and this site itself.
+        </p>
       </section>
 
       <section className="wrap pf-section" id="specialisms" aria-labelledby="spec-title">
@@ -226,6 +247,7 @@ export default function Home() {
             </p>
             <p className="pf-tags">Rust, Groq LLMs, GitHub Actions, Progressive Web App</p>
             <div className="pf-links">
+              <Link href="/projects/ai-job-finder">Project details</Link>
               <a href="https://sandeep-miriyala.github.io/job-finder/" target="_blank" rel="noopener noreferrer">Live dashboard <ExternalIcon size={15} aria-hidden="true" /></a>
               <a href="https://github.com/sandeep-miriyala/job-finder" target="_blank" rel="noopener noreferrer">Source code <ExternalIcon size={15} aria-hidden="true" /></a>
             </div>
@@ -239,6 +261,7 @@ export default function Home() {
             <p>{AKSHARATANTRA.text}</p>
             <p className="pf-tags">{AKSHARATANTRA.tags}</p>
             <div className="pf-links">
+              <Link href="/projects/akshara-tantra">Project details</Link>
               <a href={AKSHARATANTRA.href} target="_blank" rel="noopener noreferrer">{AKSHARATANTRA.linkLabel} <ExternalIcon size={15} aria-hidden="true" /></a>
             </div>
           </div>
@@ -252,7 +275,10 @@ export default function Home() {
                 <span className="pf-ico"><p.icon size={20} aria-hidden="true" /></span>
                 <span className="pf-more-name">{p.name}</span>
                 <span className="pf-more-what">{p.what}</span>
-                <a href={p.href} target="_blank" rel="noopener noreferrer">Source <ExternalIcon size={14} aria-hidden="true" /></a>
+                <span className="pf-more-links">
+                  <Link href={`/projects/${p.slug}`}>Details</Link>
+                  <a href={p.href} target="_blank" rel="noopener noreferrer">Source <ExternalIcon size={14} aria-hidden="true" /></a>
+                </span>
               </li>
             ))}
           </ul>
@@ -280,6 +306,23 @@ export default function Home() {
         <h2 id="activity-title">GitHub activity</h2>
         <p className="pf-intro">Updated automatically from GitHub, newest first.</p>
         <GitHubActivity />
+      </section>
+
+      <section className="wrap pf-section" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <ol className="pf-timeline">
+          {EXPERIENCE.map((e) => (
+            <li key={e.role + e.period}>
+              <span className="pf-ico"><UsersIcon size={20} aria-hidden="true" /></span>
+              <div>
+                <h3>{e.role}</h3>
+                <p className="pf-timeline-period">{e.period}</p>
+                <p>{e.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="pf-timeline-note">{EARLIER_YEARS_NOTE}</p>
       </section>
 
       <section className="wrap pf-section" id="skills" aria-labelledby="skills-title">
